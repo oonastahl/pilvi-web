@@ -8,6 +8,7 @@ import { RoundResult } from "./components/RoundResult";
 import { QuizForm } from "./components/QuizForm";
 import { createGameSession, joinGameSession, listenToGameSession } from "./gameSessionService";
 import { advanceGameRound, scoreGameRound } from "./gameController";
+import ConsentBanner from "./components/ConsentBanner";
 
 const adjectives = ["Sneaky", "Happy", "Brave"];
 const animals = ["Panda", "Bear", "Sloth"];
@@ -211,6 +212,7 @@ const allPlayersGuessed =
 
   return (
     <main>
+      <ConsentBanner />
       <h1>Minun hauska koodinimeni</h1>
 
       {user ? (
