@@ -214,6 +214,9 @@ const allPlayersGuessed =
     <main>
       <ConsentBanner />
       <h1>Minun hauska koodinimeni</h1>
+      <p>
+        <a href="./analytiikka.html">Analytiikan käyttö ja CORS</a>
+      </p>
 
       {user ? (
         <>
