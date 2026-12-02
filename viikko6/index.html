@@ -4,18 +4,25 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>hassunimi</title>
-    <script type="module" crossorigin src="./assets/index-WtZE5389.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-nqMpL4T3.css" />
+    <title>hassunimi</title>
+    <script type="module" crossorigin src="./assets/index-4qmncn22.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-nqMpL4T3.css">
   </head>
   <body>
     <div id="root"></div>
     <!-- Cloudflare Web Analytics -->
-    <script
-      type="module"
-      src="https://static.cloudflareinsights.com/beacon.min.js"
-      data-cf-beacon='{"token": "93e34710451e4ca5b881119735c543d2"}'
-    ></script>
+<script>
+  if (localStorage.getItem("consent") === "true") {
+    const beacon = document.createElement("script");
+    beacon.defer = true;
+    beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    beacon.setAttribute(
+      "data-cf-beacon",
+      '{"token": "93e34710451e4ca5b881119735c543d2"}'
+    );
+    document.head.appendChild(beacon);
+  }
+</script>
     <!-- End Cloudflare Web Analytics -->
   </body>
 </html>

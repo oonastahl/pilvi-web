@@ -1,6 +1,5 @@
 function getConsent() {
   const value = localStorage.getItem("consent");
-
   if (value === null) return null;
   return value === "true";
 }
@@ -39,11 +38,9 @@ export default function ConsentBanner() {
         Tämä sovellus käyttää anonyymia analytiikkaa sovelluksen teknisen
         toimivuuden ja käytettävyyden arviointiin.
       </p>
-
       <button onClick={acceptAnalytics} style={{ marginRight: "0.5rem" }}>
         Hyväksy analytiikka
       </button>
-
       <button onClick={declineAnalytics}>Hylkää</button>
     </div>
   );
