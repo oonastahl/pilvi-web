@@ -1,6 +1,6 @@
 import './App.css'
-import { useState } from 'react'
-import { signInWithEmailAndPassword } from 'firebase/auth'
+import { useEffect, useState } from 'react'
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'firebase/auth'
 import { addDoc, collection, getDocs, serverTimestamp } from 'firebase/firestore'
 import { auth, db } from './firebase'
 
@@ -97,12 +97,14 @@ function App() {
   }
 
   const handleSaveFavorite = async () => {
-  const user = auth.currentUser
+    const user = auth.currentUser
 
-  if (!user || !saa) {
-    setSuosikkiViesti('Kirjaudu sisään ja hae sää ennen suosikin tallentamista.')
-    return
-  }
+    if (!user) {
+      setSuosikkiViesti('Kirjaudu ensin sisään tallentaaksesi suosikin.')
+      return
+    }
+
+  if (!saa) return
 
   try {
     await addDoc(collection(db, 'users', user.uid, 'favorites'), {
@@ -122,6 +124,22 @@ const haeSuosikit = async (uid) => {
     id: document.id,
     ...document.data(),
   })))
+}
+
+const [user, setUser] = useState(null)
+
+useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+    setUser(currentUser)
+    if (!currentUser) setSuosikit([])
+  })
+
+  return unsubscribe
+}, [])
+
+const handleSignOut = async () => {
+  await signOut(auth)
+  setAuthViesti('Olet kirjautunut ulos.')
 }
 
   return (
@@ -166,7 +184,13 @@ const haeSuosikit = async (uid) => {
                 </li>
               ))}
             </ul>
-            <button type="button" onClick={handleSaveFavorite}>Tallenna suosikiksi</button>
+            <button
+              type="button"
+              onClick={handleSaveFavorite}
+              disabled={!user}
+            >
+              Tallenna suosikiksi
+            </button>
             <p role="status" aria-live="polite">{suosikkiViesti}</p>
           </section>
         )}
@@ -200,13 +224,17 @@ const haeSuosikit = async (uid) => {
             <p role="status" aria-live="polite">{authViesti}</p>
           )}
 
+          {user && (
+            <button type="button" onClick={handleSignOut}>
+              Kirjaudu ulos
+            </button>
+          )}
+
           <h3>Omat suosikkipaikkakunnat</h3>
-            {suosikit.length === 0 ? (
-              <p>
-                {auth.currentUser
-                  ? 'Ei tallennettuja suosikkeja vielä.'
-                  : 'Kirjaudu sisään nähdäksesi omat suosikkisi.'}
-              </p>
+            {!user ? (
+              <p>Kirjaudu sisään nähdäksesi omat suosikkisi.</p>
+            ) : suosikit.length === 0 ? (
+              <p>Ei vielä tallennettuja suosikkeja.</p>
             ) : (
               <ul>
                 {suosikit.map((suosikki) => (
