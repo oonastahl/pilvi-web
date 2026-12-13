@@ -1,0 +1,231 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+#alku {
+  --ink: #17364b;
+  --muted: #456477;
+  --accent: #176b78;
+  --accent-hover: #10545f;
+  --border: #cbdce3;
+  --surface: #ffffff;
+  --page: #eef5f7;
+
+  color-scheme: light;
+  width: 100%;
+  min-width: 0;
+  flex: 1;
+  padding: clamp(32px, 6vw, 72px) 16px;
+  color: var(--ink);
+  background: var(--page);
+  text-align: left;
+}
+
+.intro {
+  width: 100%;
+  max-width: 820px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+.intro > h1 {
+  margin: 0 0 12px;
+  color: var(--ink);
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.intro > p {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+}
+
+#search-form,
+.intro > section {
+  min-width: 0;
+  margin-top: 20px;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(23 54 75 / 7%);
+}
+
+#search-form {
+  margin-top: 0;
+}
+
+#search-form label,
+.intro > section label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+}
+
+#alku input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid #829eac;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  line-height: 1.4;
+}
+
+#alku input::placeholder {
+  color: #5d7786;
+  opacity: 1;
+}
+
+#alku button {
+  min-height: 48px;
+  padding: 11px 20px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.25;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#alku button:hover:not(:disabled) {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
+}
+
+#alku button:disabled {
+  cursor: wait;
+  opacity: 0.78;
+}
+
+#alku :focus-visible {
+  outline: 3px solid #9a4d00;
+  outline-offset: 3px;
+}
+
+.intro > section h2 {
+  margin: 0 0 16px;
+  color: var(--ink);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.intro > section[aria-labelledby='weather-title'] > p {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 650;
+}
+
+.intro > section[aria-labelledby='weather-title'] ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.intro > section[aria-labelledby='weather-title'] li {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #f3f8fa;
+  color: var(--ink);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.intro > section[aria-labelledby='account-title'] > div {
+  margin-bottom: 16px;
+}
+
+.intro > section[aria-labelledby='account-title'] button {
+  margin: 4px 10px 4px 0;
+}
+
+.intro > section[aria-labelledby='account-title'] h3 {
+  margin: 28px 0 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 1.1rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.intro > section[aria-labelledby='account-title'] ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.intro > section[aria-labelledby='account-title'] li {
+  max-width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #9abfc6;
+  border-radius: 999px;
+  background: #edf7f7;
+  color: #173f4a;
+  overflow-wrap: anywhere;
+}
+
+.intro > section[aria-labelledby='account-title'] > p[role='status'] {
+  margin: 20px 0 0;
+  padding: 12px 14px;
+  border-left: 4px solid var(--accent);
+  border-radius: 4px 10px 10px 4px;
+  background: #edf7f7;
+  color: #173f4a;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  #alku {
+    padding: 28px 12px;
+  }
+
+  .search-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-row button {
+    width: 100%;
+  }
+
+  .intro > section[aria-labelledby='account-title'] button {
+    width: 100%;
+    margin: 6px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #alku button {
+    transition: none;
+  }
+}
