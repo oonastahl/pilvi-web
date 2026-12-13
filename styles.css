@@ -1,13 +1,47 @@
-body {
-    background-color: #ebf5df;
-    font-family: Roboto, sans-serif;
+:root { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #172a26; background: #f4f7f3; font-synthesis: none; line-height: 1.5; font-weight: 400; }
+* { box-sizing: border-box; }
+
+body { margin: 0; min-width: 320px; }
+
+a { color: #155e51; }
+
+.topbar { position: fixed; inset: 0 auto 0 0; width: 220px; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 1.25rem; padding: 1.5rem 1.25rem; background: #fff; border-right: 1px solid #dfe8e2; }
+
+.brand { display: inline-flex; gap: .55rem; align-items: center; color: #155e51; font-weight: 750; text-decoration: none; font-size: 1.1rem; }
+.topbar nav { display: flex; flex-direction: column; align-items: flex-start; gap: .65rem; } .topbar nav a { text-decoration: none; font-weight: 600; }
+.topbar .subnav { width: 100%; gap: .45rem; min-height: 0; padding-top: .75rem; border-top: 1px solid #edf2ef; }
+
+.topbar .subnav a { font-size: .9rem; font-weight: 650; }
+
+main { max-width: 1060px; margin: 0 auto 0 max(220px, calc(220px + (100vw - 220px - 1060px) / 2)); padding: 3.5rem 1.25rem; }
+
+.intro { max-width: 690px; padding: 1rem 0 3rem; }
+.eyebrow { color: #397568; text-transform: uppercase; letter-spacing: .09em; font-weight: 750; font-size: .75rem; margin: 0 0 .4rem; }
+h1 { max-width: 640px; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -.04em; margin: .4rem 0 1rem; }
+.intro > p:not(.eyebrow) { color: #50615d; font-size: 1.1rem; }
+form { margin-top: 1.75rem; } label { display: block; font-weight: 650; margin-bottom: .45rem; }
+.search-row { display: flex; gap: .65rem; max-width: 540px; }
+input, button { font: inherit; border-radius: .65rem; min-height: 48px; }
+input { flex: 1; min-width: 0; border: 1px solid #9aaca5; background: white; padding: 0 .85rem; color: inherit; }
+button { border: 0; padding: 0 1.1rem; background: #176557; color: white; font-weight: 700; cursor: pointer; }
+button:hover { background: #104c42; } :focus-visible { outline: 3px solid #d17732; outline-offset: 3px; }
+.forecast { border-top: 1px solid #d6e1db; padding-top: 2rem; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; } h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: .2rem 0 .6rem; letter-spacing: -.025em; }
+.status { min-height: 1.5rem; color: #50615d; }
+.results { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; }
+.day-card { background: #fff; border: 1px solid #dfe8e2; border-radius: .85rem; padding: 1rem; min-height: 180px; }
+.day-card h3 { margin: 0 0 1rem; font-size: 1rem; } .day-icon { font-size: 1.8rem; line-height: 1.2; } .temp { font-size: 1.25rem; font-weight: 750; margin: .55rem 0 .15rem; } .details { color: #50615d; font-size: .9rem; margin: 0; }
+.about { margin-top: 3rem; background: #e6efe9; border-radius: 1rem; padding: 1.5rem; } .about p { max-width: 720px; margin-bottom: 0; color: #40534e; }
+footer { display: flex; justify-content: space-between; gap: 1rem; margin-left: 220px; padding: 1.25rem max(1.25rem, calc((100vw - 220px - 1060px) / 2)); background: #fff; border-top: 1px solid #dfe8e2; color: #50615d; font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .topbar { position: static; width: auto; min-height: 68px; flex-direction: row; align-items: center; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid #dfe8e2; }
+  .topbar nav { width: auto; flex-direction: row; flex-wrap: wrap; gap: .85rem; }
+  .topbar .subnav { flex-basis: 100%; flex-direction: row; border-top: 1px solid #edf2ef; }
+  main { margin: 0; padding-top: 2.25rem; }
+  footer { margin-left: 0; }
+  .results { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .day-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
-h1 {
-    color: #6a8d73;
-}
-
-.container {
-    max-width: 960px;
-    margin: 0 auto;
-}
+@media (max-width: 420px) { .topbar { min-height: 60px; } .topbar nav { font-size: .9rem; } .search-row { flex-direction: column; } .search-row button { width: 100%; } .results { grid-template-columns: 1fr 1fr; gap: .55rem; } .day-card { padding: .8rem; } footer { flex-direction: column; gap: .25rem; } }
